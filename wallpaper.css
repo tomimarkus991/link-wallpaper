@@ -73,17 +73,17 @@ body {
 }
 
 /* A walk: the run cycle at half speed with shorter strides and almost no bounce. */
-.link-dog[data-gait="walk"] svg { animation: walk-bob 0.36s ease-in-out infinite alternate; }
-.link-dog[data-gait="walk"] .body { animation: walk-pitch 0.72s linear infinite; }
-.link-dog[data-gait="walk"] .leg { animation: walk-stride 0.72s linear infinite; }
-.link-dog[data-gait="walk"] .leg.bn { animation-delay: -0.08s; }
-.link-dog[data-gait="walk"] .leg.ff { animation-delay: -0.36s; }
-.link-dog[data-gait="walk"] .leg.fn { animation-delay: -0.44s; }
+.link-dog[data-gait="walk"] svg { animation: walk-bob 0.31s ease-in-out infinite alternate; }
+.link-dog[data-gait="walk"] .body { animation: walk-pitch 0.63s linear infinite; }
+.link-dog[data-gait="walk"] .leg { animation: walk-stride 0.63s linear infinite; }
+.link-dog[data-gait="walk"] .leg.bn { animation-delay: -0.07s; }
+.link-dog[data-gait="walk"] .leg.ff { animation-delay: -0.31s; }
+.link-dog[data-gait="walk"] .leg.fn { animation-delay: -0.38s; }
 .link-dog[data-gait="walk"] .tail { animation-duration: 0.3s; }
-.link-dog[data-gait="walk"] .ear { animation-duration: 0.36s; }
+.link-dog[data-gait="walk"] .ear { animation-duration: 0.31s; }
 .link-dog[data-gait="walk"] .panda,
 .link-dog[data-gait="walk"] .p-arm,
-.link-dog[data-gait="walk"] .p-foot { animation-duration: 0.72s; }
+.link-dog[data-gait="walk"] .p-foot { animation-duration: 0.63s; }
 
 /* Standing: legs and body at rest, the tail still wagging. */
 .link-dog[data-gait="stand"] svg,

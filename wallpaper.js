@@ -20,7 +20,7 @@
   /** Where his paws touch the ground, as fractions of his width from his centre (facing right). */
   const PAWS = { front: 0.14, back: -0.24 };
   /** Paces in his own body lengths per second. */
-  const WALK = 0.55;
+  const WALK = 0.63;
   const TROT = 1.0;
   const RUN = 2.1;
   /** How long a paw print stays before it has faded out. */
