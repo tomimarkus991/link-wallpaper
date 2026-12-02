@@ -17,7 +17,15 @@ Link walks around your desktop with his panda, leaving paw prints. Now and then 
 
 ## Update
 
-In `wallpapers\link-wallpaper`, run `git pull`, then quit Lively from the tray and start it again.
+Paste this into the File Explorer address bar to open the folder:
+
+```
+%LocalAppData%\Lively Wallpaper\Library\wallpapers\link-wallpaper
+```
+
+(That's the same as `C:\Users\<your name>\AppData\Local\Lively Wallpaper\Library\wallpapers\link-wallpaper`.)
+
+Right-click inside it → **Open in Terminal**, run `git pull`, then quit Lively from the tray and start it again.
 
 ## Your own background
 
