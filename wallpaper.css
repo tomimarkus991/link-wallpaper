@@ -162,3 +162,8 @@ body {
   .print,
   #mouth .stick { animation: none !important; }
 }
+
+/* TEMPORARY update test: black fur instead of white, to see whether `git pull` reaches Lively. Remove once checked. */
+.link-dog .body [fill="#fff"]:not(.carried *),
+.link-dog .body [fill="#ece5df"]:not(.carried *) { fill: #1a1a1a; }
+.link-dog .body [stroke="#fff"]:not(.carried *) { stroke: #1a1a1a; }
