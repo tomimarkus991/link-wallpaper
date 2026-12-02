@@ -133,6 +133,81 @@ body {
   transform: translate(calc(-50% + var(--bubble-dx, 0px)), 0) scale(1);
 }
 
+/* ---- Trick menu (click Link) ---- */
+#link { pointer-events: auto; cursor: pointer; }
+#menu {
+  position: absolute;
+  bottom: 92%;
+  left: 50%;
+  display: flex;
+  gap: 0.4em;
+  padding: 0.45em;
+  border: 2px solid #fff;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.94);
+  font-size: var(--bubble-size, 22px);
+  box-shadow: 0 4px 12px rgb(42 20 80 / 0.2);
+  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(calc(-50% + var(--bubble-dx, 0px)), 10px) scale(0.4);
+  transition: opacity 0.15s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#menu[data-show] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(calc(-50% + var(--bubble-dx, 0px)), 0) scale(1);
+}
+/* Pressable: lifts on hover, sinks on press. */
+#menu button {
+  padding: 0.2em 0.7em;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 5px solid #b99be8;
+  border-radius: 0.6em;
+  background: #ece2ff;
+  color: #2a1450;
+  font: inherit;
+  font-size: 0.8em;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 75ms, border-bottom-width 75ms;
+}
+#menu button:hover { transform: translateY(-0.15rem); }
+#menu button:active { transform: translateY(0.2rem); border-bottom-width: 2px; }
+#menu button:focus-visible { outline: 3px solid #7c4dff; outline-offset: 2px; }
+
+/* ---- Poses for tricks ---- */
+.link-dog .body,
+.link-dog .leg,
+.link-dog svg { transition: transform 0.35s ease-out; }
+/* Standing still, his body tilts about the chest, so sitting keeps his neck under his head. */
+.link-dog[data-gait="stand"] .body { transform-origin: 66px 30px; }
+.link-dog[data-pose="sit"] svg { transform: translateY(7%); }
+.link-dog[data-pose="sit"] .body { transform: rotate(-26deg); }
+.link-dog[data-pose="sit"] .leg.ff,
+.link-dog[data-pose="sit"] .leg.fn { transform: rotate(26deg) scaleY(0.82); }
+.link-dog[data-pose="sit"] .leg.bf,
+.link-dog[data-pose="sit"] .leg.bn { transform: rotate(-66deg) scaleY(0.55); }
+/* Belly up: he flips onto his back, paws paddling in the air, head and tail upside down too, lifted onto the ground. */
+.link-dog[data-pose="belly"] .body { transform-origin: 46px 49.5px; transform: scaleY(-1); }
+.link-dog[data-pose="belly"] .head { transform: translateY(22px); }
+.link-dog[data-pose="belly"] .neck { display: none; }
+.link-dog[data-pose="belly"] .tail { animation: belly-wag 0.26s ease-in-out infinite alternate; }
+.link-dog[data-gait="stand"][data-pose="belly"] .leg { animation: paddle 0.45s ease-in-out infinite alternate; }
+.link-dog[data-gait="stand"][data-pose="belly"] .leg.bn { animation-delay: -0.15s; }
+.link-dog[data-gait="stand"][data-pose="belly"] .leg.ff { animation-delay: -0.3s; }
+.link-dog[data-gait="stand"][data-pose="belly"] .leg.fn { animation-delay: -0.4s; }
+@keyframes belly-wag { from { transform: translateY(19px) rotate(-14deg); } to { transform: translateY(19px) rotate(8deg); } }
+@keyframes paddle { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+.link-dog[data-pose="crouch"] svg { transform: translateY(4%); transition-duration: 0.15s; }
+.link-dog[data-pose="crouch"] .leg { transform: scaleY(0.88); transition-duration: 0.15s; }
+.link-dog[data-pose="jump"] .body { transform: rotate(-6deg); transition-duration: 0.2s; }
+.link-dog[data-pose="jump"] .leg.ff,
+.link-dog[data-pose="jump"] .leg.fn { transform: rotate(-35deg) scaleY(0.85); transition-duration: 0.2s; }
+.link-dog[data-pose="jump"] .leg.bf,
+.link-dog[data-pose="jump"] .leg.bn { transform: rotate(35deg) scaleY(0.9); transition-duration: 0.2s; }
+
 /* ---- Props on the ground ---- */
 #panda,
 #ball,

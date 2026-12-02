@@ -7,6 +7,7 @@
   const flip = linkEl.querySelector(".flip");
   const dog = linkEl.querySelector(".link-dog");
   const bubble = $("bubble");
+  const menu = $("menu");
   const pandaEl = $("panda");
   const ballEl = $("ball");
   const stickEl = $("stick");
@@ -72,7 +73,7 @@
   const bounds = () => ({
     left: size.w / 2 + 12,
     right: W - size.w / 2 - 12,
-    top: Math.max(size.h + 40, H * 0.35),
+    top: Math.max(size.h + 40, H * 0.2),
     bottom: H - TASKBAR,
   });
   const clamp = (p) => {
@@ -87,9 +88,10 @@
     el.style.transform = `translate(${x - w / 2}px, ${y - h}px) ${extra}`;
   };
 
-  const link = { x: 0, y: 0, face: 1 };
+  /** `lift` is how high he is off the ground (jumping). */
+  const link = { x: 0, y: 0, face: 1, lift: 0 };
   const render = () => {
-    place(linkEl, link.x, link.y, size.w, size.h);
+    place(linkEl, link.x, link.y - link.lift, size.w, size.h);
     // Further down the screen draws in front.
     linkEl.style.zIndex = String(Math.round(link.y));
   };
@@ -160,7 +162,7 @@
     let travelled = 0;
     let last = performance.now();
     for (;;) {
-      if (until?.()) break;
+      if (until?.() || (calm && attention)) break;
       await frame();
       const now = performance.now();
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -229,12 +231,39 @@
     pandaAt = ground;
   };
 
+  /**
+   * Where to place the ground panda (bottom centre, scale) so it sits exactly on the panda in his mouth.
+   * Both are the same drawing: panda.svg's viewBox is -16 -15 32 47, and in Link's drawing the carried
+   * panda is at translate(94 27) scale(0.56) in a viewBox that starts at 2 -3 and is 100 wide.
+   */
+  const carriedPanda = () => {
+    const unit = size.w / 100;
+    const origin = {
+      x: link.x + link.face * ((94 - 2) * unit - size.w / 2),
+      y: link.y - link.lift - size.h + (27 + 3) * unit,
+    };
+    const P = size.panda;
+    const scale = (0.56 * unit) / (P / 47);
+    return { x: origin.x, y: origin.y + P / 2 - scale * P * (15 / 47 - 1 / 2), scale };
+  };
+
   /** Goes back to the panda and picks it up again. */
   const fetchPanda = async (pace = WALK) => {
     if (!pandaAt) return;
     await move(reachFor(pandaAt), pace);
     setFace(Math.sign(pandaAt.x - link.x) || link.face);
-    await wait(350);
+    // Head down to grab it, then he lifts it back into his mouth: the drop played in reverse.
+    pose("crouch");
+    await wait(300);
+    pose(null);
+    const from = pandaAt;
+    const to = carriedPanda();
+    pandaEl.style.zIndex = String(Math.round(link.y) + 1);
+    await tween(
+      450,
+      (t) => placePanda(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, `scale(${1 + (to.scale - 1) * t})`),
+      easeOut,
+    );
     pandaEl.style.display = "none";
     pandaAt = null;
     hold("panda");
@@ -381,6 +410,111 @@
 
   const ACTIONS = { zoomies, drop: dropAndRun, ball, stick };
 
+  // ---------- Tricks (click Link) ----------
+
+  const pose = (name) => {
+    if (name) dog.dataset.pose = name;
+    else delete dog.dataset.pose;
+  };
+
+  const sit = async () => {
+    pose("sit");
+    await wait(rand(3000, 5000));
+    pose(null);
+    await wait(400);
+  };
+
+  const jump = async () => {
+    pose("crouch");
+    await wait(180);
+    pose("jump");
+    const height = size.h * 0.6;
+    await tween(600, (t) => {
+      link.lift = height * 4 * t * (1 - t);
+      render();
+    });
+    link.lift = 0;
+    render();
+    pose("crouch");
+    await wait(160);
+    pose(null);
+    await wait(350);
+  };
+
+  /** Rolls onto his back and shows his belly, paws paddling in the air. */
+  const belly = async () => {
+    pose("belly");
+    await wait(rand(3000, 5000));
+    pose(null);
+    await wait(400);
+  };
+
+  /** The tricks in his speech-bubble menu, in order. Add more here. */
+  const TRICKS = [
+    { label: "Sit", run: sit },
+    { label: "Jump", run: jump },
+    { label: "Show me your balls", run: belly },
+  ];
+
+  /** She clicked him: he finishes what he is doing (unless he is only wandering), then asks what to do. */
+  let attention = false;
+  /** True while he is only wandering or idling, so a click can interrupt him. */
+  let calm = false;
+  let menuOpen = false;
+  let menuClosedAt = 0;
+  linkEl.addEventListener("click", () => {
+    if (menuOpen || performance.now() - menuClosedAt < 400) return;
+    attention = true;
+  });
+
+  /** Waits `ms`, or less if she clicks him. */
+  const idle = async (ms) => {
+    const end = performance.now() + ms;
+    while (performance.now() < end && !attention) await wait(100);
+  };
+
+  /** Shows the trick menu; resolves with the chosen trick, or null after 5 s or a click elsewhere. */
+  const askForTrick = () =>
+    new Promise((resolve) => {
+      menuOpen = true;
+      bubble.toggleAttribute("data-show", false);
+      const close = (trick) => {
+        clearTimeout(timer);
+        document.removeEventListener("pointerdown", outside);
+        menu.toggleAttribute("data-show", false);
+        menuOpen = false;
+        menuClosedAt = performance.now();
+        resolve(trick);
+      };
+      const outside = (event) => {
+        if (!menu.contains(event.target)) close(null);
+      };
+      menu.replaceChildren(
+        ...TRICKS.map((trick) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.role = "menuitem";
+          button.textContent = trick.label;
+          button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            close(trick);
+          });
+          return button;
+        }),
+      );
+      menu.toggleAttribute("data-show", true);
+      const timer = setTimeout(() => close(null), 5000);
+      setTimeout(() => document.addEventListener("pointerdown", outside), 0);
+    });
+
+  const attend = async () => {
+    if (!attention) return;
+    setGait("stand");
+    const trick = await askForTrick();
+    attention = false;
+    if (trick) await trick.run();
+  };
+
   // ---------- His day ----------
 
   const life = async () => {
@@ -390,17 +524,25 @@
         await move(wanderTarget(), WALK);
         await wait(1000);
         await ACTIONS[demo]();
+        await attend();
         continue;
       }
       // Wander about for 20-40 s, then do something.
       const until = performance.now() + rand(20000, 40000);
       while (performance.now() < until) {
+        calm = true;
         await move(wanderTarget(), WALK);
         setGait("stand");
-        await wait(rand(600, 3500));
+        await idle(rand(600, 3500));
+        calm = false;
+        await attend();
       }
       await pick(Object.values(ACTIONS))();
-      await wait(rand(800, 2000));
+      await attend();
+      calm = true;
+      await idle(rand(800, 2000));
+      calm = false;
+      await attend();
     }
   };
 
