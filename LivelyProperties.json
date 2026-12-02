@@ -1,0 +1,9 @@
+{
+  "background": {
+    "type": "folderDropdown",
+    "value": "",
+    "text": "Background picture",
+    "filter": "*.jpg|*.jpeg|*.png|*.webp",
+    "folder": "backgrounds"
+  }
+}

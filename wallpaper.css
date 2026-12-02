@@ -1,0 +1,164 @@
+/* The Link desktop wallpaper. Link's drawing, his running cycle (link-dog.css) and the panda are copied from the birthday card. */
+:root {
+  --bg: #f3e9ff;
+  --print: rgb(58 30 20 / 0.42);
+  --print-edge: rgb(255 255 255 / 0.55);
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+body {
+  background: radial-gradient(ellipse at 30% 20%, #fff7ec 0%, var(--bg) 55%, #d9c6f5 100%) center / cover no-repeat;
+  font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Her own picture, chosen in Lively's settings panel. */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  background: center / cover no-repeat;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Everything on the stage is placed by its bottom centre via translate. */
+.thing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* ---- Paw prints ---- */
+.print {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 16px;
+  margin: -8px 0 0 -7px;
+  animation: print-fade var(--life, 16s) ease-in forwards;
+}
+.print svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--print);
+  filter: drop-shadow(0 0 1px var(--print-edge));
+}
+@keyframes print-fade {
+  0%, 55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---- Link ---- */
+#link {
+  filter: drop-shadow(0 6px 6px rgb(42 20 80 / 0.25));
+}
+#link .flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* A walk: the run cycle at half speed with shorter strides and almost no bounce. */
+.link-dog[data-gait="walk"] svg { animation: walk-bob 0.36s ease-in-out infinite alternate; }
+.link-dog[data-gait="walk"] .body { animation: walk-pitch 0.72s linear infinite; }
+.link-dog[data-gait="walk"] .leg { animation: walk-stride 0.72s linear infinite; }
+.link-dog[data-gait="walk"] .leg.bn { animation-delay: -0.08s; }
+.link-dog[data-gait="walk"] .leg.ff { animation-delay: -0.36s; }
+.link-dog[data-gait="walk"] .leg.fn { animation-delay: -0.44s; }
+.link-dog[data-gait="walk"] .tail { animation-duration: 0.3s; }
+.link-dog[data-gait="walk"] .ear { animation-duration: 0.36s; }
+.link-dog[data-gait="walk"] .panda,
+.link-dog[data-gait="walk"] .p-arm,
+.link-dog[data-gait="walk"] .p-foot { animation-duration: 0.72s; }
+
+/* Standing: legs and body at rest, the tail still wagging. */
+.link-dog[data-gait="stand"] svg,
+.link-dog[data-gait="stand"] .body,
+.link-dog[data-gait="stand"] .leg { animation: none; }
+.link-dog[data-gait="stand"] .tail { animation-duration: 0.26s; }
+.link-dog[data-gait="stand"] .ear { animation-duration: 0.9s; }
+.link-dog[data-gait="stand"] .panda,
+.link-dog[data-gait="stand"] .p-arm,
+.link-dog[data-gait="stand"] .p-foot { animation-duration: 1.6s; }
+
+@keyframes walk-bob { from { transform: translateY(0); } to { transform: translateY(-1%); } }
+@keyframes walk-pitch { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+@keyframes walk-stride {
+  0% { transform: rotate(-16deg) scaleY(1); }
+  45% { transform: rotate(14deg) scaleY(1); }
+  65% { transform: rotate(10deg) scaleY(0.9); }
+  85% { transform: rotate(-11deg) scaleY(0.93); }
+  100% { transform: rotate(-16deg) scaleY(1); }
+}
+
+/* The ball or stick in his mouth: sits where the panda would, mirrored with him. */
+#mouth {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+#mouth > * { display: none; }
+#mouth[data-holding="ball"] .ball,
+#mouth[data-holding="stick"] .stick { display: block; }
+#mouth[data-holding="stick"] .stick { animation: stick-wobble 0.5s ease-in-out infinite alternate; }
+@keyframes stick-wobble { from { transform: rotate(-6deg); } to { transform: rotate(4deg); } }
+
+/* ---- Speech bubble ---- */
+#bubble {
+  position: absolute;
+  bottom: 92%;
+  left: 50%;
+  padding: 0.2em 0.6em;
+  border: 2px solid #fff;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.92);
+  color: #2a1450;
+  font-size: var(--bubble-size, 22px);
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgb(42 20 80 / 0.2);
+  opacity: 0;
+  transform: translate(calc(-50% + var(--bubble-dx, 0px)), 10px) scale(0.4);
+  transition: opacity 0.15s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#bubble[data-show] {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--bubble-dx, 0px)), 0) scale(1);
+}
+
+/* ---- Props on the ground ---- */
+#panda,
+#ball,
+#stick {
+  display: none;
+  filter: drop-shadow(0 4px 4px rgb(42 20 80 / 0.3));
+}
+#panda img,
+#ball svg,
+#stick svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fading { transition: opacity 1.2s ease-in; opacity: 0; }
+
+/* Windows "Animation effects" off: Link stands still beside his panda's spot (wallpaper.js skips his life). */
+@media (prefers-reduced-motion: reduce) {
+  .link-dog *,
+  .link-dog svg,
+  .print,
+  #mouth .stick { animation: none !important; }
+}

@@ -1,0 +1,67 @@
+/* Link's running cycle (from the approved v19 mockup). One stride is 0.36 s. */
+.link-dog svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: link-bob 0.18s ease-in-out infinite alternate;
+}
+.link-dog .body {
+  transform-box: view-box;
+  transform-origin: 50px 40px;
+  animation: link-pitch 0.36s linear infinite;
+}
+.link-dog .leg {
+  transform-box: fill-box;
+  transform-origin: 50% 12%;
+  animation: link-stride 0.36s linear infinite;
+}
+.link-dog .leg.bn { animation-delay: -0.04s; }
+.link-dog .leg.ff { animation-delay: -0.18s; }
+.link-dog .leg.fn { animation-delay: -0.22s; }
+.link-dog .tail {
+  transform-box: fill-box;
+  transform-origin: 90% 95%;
+  animation: link-wag 0.18s ease-in-out infinite alternate;
+}
+.link-dog .ear {
+  transform-box: fill-box;
+  transform-origin: 50% 5%;
+  animation: link-flop 0.18s ease-in-out infinite alternate;
+}
+.link-dog .panda {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: link-panda-swing 0.36s ease-in-out infinite;
+}
+.link-dog .p-arm,
+.link-dog .p-foot {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: link-panda-flop 0.36s ease-in-out infinite;
+}
+.link-dog .p-arm.r { animation-delay: -0.12s; }
+.link-dog .p-foot { animation-delay: -0.2s; }
+
+.link-dog:not([data-carrying]) .carried { display: none; }
+.link-dog:not([data-running]) *,
+.link-dog:not([data-running]) svg { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link-dog *,
+  .link-dog svg { animation: none !important; }
+}
+
+@keyframes link-bob { from { transform: translateY(0); } to { transform: translateY(-3%); } }
+@keyframes link-pitch { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes link-stride {
+  0% { transform: rotate(-30deg) scaleY(1); }
+  45% { transform: rotate(26deg) scaleY(1); }
+  65% { transform: rotate(18deg) scaleY(0.8); }
+  85% { transform: rotate(-20deg) scaleY(0.86); }
+  100% { transform: rotate(-30deg) scaleY(1); }
+}
+@keyframes link-wag { from { transform: rotate(-14deg); } to { transform: rotate(8deg); } }
+@keyframes link-flop { from { transform: rotate(-8deg); } to { transform: rotate(16deg); } }
+@keyframes link-panda-swing { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+@keyframes link-panda-flop { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(18deg); } }

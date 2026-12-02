@@ -1,0 +1,14 @@
+{
+  "AppVersion": "2.0.6.1",
+  "Title": "Link and Panda",
+  "Thumbnail": "",
+  "Preview": "",
+  "Desc": "Link wanders your desktop with his panda, leaving paw prints. Pick your own background in the wallpaper's settings.",
+  "Author": "",
+  "License": "",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--pause-event true",
+  "IsAbsolutePath": false
+}
