@@ -105,16 +105,10 @@ body {
   100% { transform: rotate(-16deg) scaleY(1); }
 }
 
-/* The ball or stick in his mouth: sits where the panda would, mirrored with him. */
-#mouth {
-  position: absolute;
-  transform: translate(-50%, -50%);
-}
-#mouth > * { display: none; }
-#mouth[data-holding="ball"] .ball,
-#mouth[data-holding="stick"] .stick { display: block; }
-#mouth[data-holding="stick"] .stick { animation: stick-wobble 0.5s ease-in-out infinite alternate; }
-@keyframes stick-wobble { from { transform: rotate(-6deg); } to { transform: rotate(4deg); } }
+/* The ball or stick in his mouth: drawn inside his body group, so they bob and pitch with him like the panda. */
+.link-dog .held { display: none; }
+.link-dog[data-holding="ball"] .held.ball,
+.link-dog[data-holding="stick"] .held.stick { display: inline; }
 
 /* ---- Speech bubble ---- */
 #bubble {
@@ -159,6 +153,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .link-dog *,
   .link-dog svg,
-  .print,
-  #mouth .stick { animation: none !important; }
+  .print { animation: none !important; }
 }

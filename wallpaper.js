@@ -6,7 +6,6 @@
   const linkEl = $("link");
   const flip = linkEl.querySelector(".flip");
   const dog = linkEl.querySelector(".link-dog");
-  const mouth = $("mouth");
   const bubble = $("bubble");
   const pandaEl = $("panda");
   const ballEl = $("ball");
@@ -63,15 +62,9 @@
     size = { h, w: Math.round(h * LINK_ASPECT), panda: Math.round(h * 0.4), ball: Math.round(h * 0.17), stick: Math.round(h * 0.65) };
     linkEl.style.width = `${size.w}px`;
     linkEl.style.height = `${size.h}px`;
-    mouth.style.left = `${(0.5 + MOUTH.dx) * 100}%`;
-    mouth.style.top = `${MOUTH.top * 100 + 6}%`;
-    for (const el of [ballEl, mouth.querySelector(".ball")]) {
-      el.style.width = el.style.height = `${size.ball}px`;
-    }
-    for (const el of [stickEl, mouth.querySelector(".stick")]) {
-      el.style.width = `${size.stick}px`;
-      el.style.height = `${(size.stick * 14) / 60}px`;
-    }
+    ballEl.style.width = ballEl.style.height = `${size.ball}px`;
+    stickEl.style.width = `${size.stick}px`;
+    stickEl.style.height = `${(size.stick * 14) / 60}px`;
     pandaEl.style.width = pandaEl.style.height = `${size.panda}px`;
     linkEl.style.setProperty("--bubble-size", `${Math.round(size.h * 0.17)}px`);
   };
@@ -113,7 +106,7 @@
   const hold = (thing) => {
     holding = thing;
     dog.toggleAttribute("data-carrying", thing === "panda");
-    mouth.dataset.holding = thing === "ball" || thing === "stick" ? thing : "";
+    dog.dataset.holding = thing === "ball" || thing === "stick" ? thing : "";
   };
   const mouthPoint = () => ({
     x: link.x + link.face * MOUTH.dx * size.w,
