@@ -1,6 +1,6 @@
 # Link wallpaper
 
-Link walks around your desktop with his panda.
+Link walks around your desktop with his panda, leaving paw prints. Now and then he gets the zoomies, chases a ball, finds a stick, or runs off without his panda.
 
 ## Install
 
@@ -13,12 +13,12 @@ Link walks around your desktop with his panda.
    git clone https://github.com/tomimarkus991/link-wallpaper.git
    ```
 
-4. Quit Lively from the tray icon and start it again. Set **Link and Panda** as your wallpaper.
+4. Quit Lively fully (right-click its tray icon → **Exit**) and start it again. Set **Link and Panda** as your wallpaper.
 
 ## Update
 
-In `wallpapers\link-wallpaper`, run `git pull`, then restart Lively.
+In `wallpapers\link-wallpaper`, run `git pull`, then quit Lively from the tray and start it again.
 
 ## Your own background
 
-In Lively, right-click the wallpaper → **Customize** → **Background picture**, and add your picture.
+In Lively, right-click **Link and Panda** → **Customize**. Next to **Background picture**, click the add-file button, pick your picture, and select it in the dropdown.
