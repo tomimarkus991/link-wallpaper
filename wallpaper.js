@@ -22,7 +22,7 @@
   /** Paces in his own body lengths per second. */
   const WALK = 0.76;
   const TROT = 1.0;
-  const RUN = 2.1;
+  const RUN = 2.52;
   /** How long a paw print stays before it has faded out. */
   const PRINT_LIFE_S = 16;
   const MAX_PRINTS = 400;
